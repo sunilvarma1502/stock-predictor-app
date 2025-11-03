@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Sample Data - Stock Market Price Predictor{% endblock %}
+{% block content %}
+  <section class="page-header">
+      <div class="container">
+          <h1>Use Sample Stock Data</h1>
+          <p>Select a pre-loaded dataset to test the prediction capabilities.</p>
+      </div>
+  </section>
+
+  <section class="section-padded">
+      <div class="container">
+          <div class="grid-3-cols">
+              <div class="card sample-data-card">
+                  <h3 class="card-title">Apple Inc. (AAPL)</h3>
+                  <p class="text-gray-600 mb-4">
+                      Historical stock data for Apple Inc. from 2010 to 2022.
+                  </p>
+                  <form action="{{ url_for('upload_file') }}" method="post">
+                      <input type="hidden" name="sample_data" value="aapl">
+                      <button type="submit" class="btn btn-primary w-full">
+                          Use This Dataset
+                      </button>
+                  </form>
+              </div>
+
+              <div class="card sample-data-card">
+                  <h3 class="card-title">Microsoft Corp. (MSFT)</h3>
+                  <p class="text-gray-600 mb-4">
+                      Historical stock data for Microsoft Corporation from 2010 to 2022.
+                  </p>
+                  <form action="{{ url_for('upload_file') }}" method="post">
+                      <input type="hidden" name="sample_data" value="msft">
+                      <button type="submit" class="btn btn-primary w-full">
+                          Use This Dataset
+                      </button>
+                  </form>
+              </div>
+
+              <div class="card sample-data-card">
+                  <h3 class="card-title">Tesla Inc. (TSLA)</h3>
+                  <p class="text-gray-600 mb-4">
+                      Historical stock data for Tesla Inc. from 2010 to 2022.
+                  </p>
+                  <form action="{{ url_for('upload_file') }}" method="post">
+                      <input type="hidden" name="sample_data" value="tsla">
+                      <button type="submit" class="btn btn-primary w-full">
+                          Use This Dataset
+                      </button>
+                  </form>
+              </div>
+
+              <div class="card sample-data-card">
+                  <h3 class="card-title">Amazon.com Inc. (AMZN)</h3>
+                  <p class="text-gray-600 mb-4">
+                      Historical stock data for Amazon.com Inc. from 2010 to 2022.
+                  </p>
+                  <form action="{{ url_for('upload_file') }}" method="post">
+                      <input type="hidden" name="sample_data" value="amzn">
+                      <button type="submit" class="btn btn-primary w-full">
+                          Use This Dataset
+                      </button>
+                  </form>
+              </div>
+
+              <div class="card sample-data-card">
+                  <h3 class="card-title">Google (Alphabet Inc.) (GOOGL)</h3>
+                  <p class="text-gray-600 mb-4">
+                      Historical stock data for Alphabet Inc. from 2010 to 2022.
+                  </p>
+                  <form action="{{ url_for('upload_file') }}" method="post">
+                      <input type="hidden" name="sample_data" value="googl">
+                      <button type="submit" class="btn btn-primary w-full">
+                          Use This Dataset
+                      </button>
+                  </form>
+              </div>
+
+              <div class="card sample-data-card">
+                  <h3 class="card-title">S&P 500 Index (^GSPC)</h3>
+                  <p class="text-gray-600 mb-4">
+                      Historical data for the S&P 500 Index from 2010 to 2022.
+                  </p>
+                  <form action="{{ url_for('upload_file') }}" method="post">
+                      <input type="hidden" name="sample_data" value="gspc">
+                      <button type="submit" class="btn btn-primary w-full">
+                          Use This Dataset
+                      </button>
+                  </form>
+              </div>
+          </div>
+
+          <div class="mt-12 text-center">
+              <a href="{{ url_for('upload_file') }}" class="btn btn-secondary-outline">
+                  Back to Upload Your Own Data
+              </a>
+          </div>
+      </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Select Models - Stock Market Price Predictor{% endblock %}
+{% block content %}
+  <section class="page-header">
+      <div class="container">
+          <h1>Select Prediction Models</h1>
+          <p>Choose the machine learning models you want to use for forecasting.</p>
+      </div>
+  </section>
+
+  <section class="section-padded">
+      <div class="container form-container">
+          <div class="card">
+              <h2 class="card-title">Configure Your Prediction</h2>
+              
+              {% with messages = get_flashed_messages(with_categories=true) %}
+                  {% if messages %}
+                      <div class="flash-messages-container">
+                          {% for category, message in messages %}
+                              <div class="flash-message {{ category }}">{{ message }}</div>
+                          {% endfor %}
+                      </div>
+                  {% endif %}
+              {% endwith %}
+
+              {% if stock_info %}
+              <div class="mb-6">
+                  <h3 class="card-subtitle">Stock Information for Prediction</h3>
+                  <div class="info-grid">
+                      <p><strong>Ticker:</strong> {{ stock_info.ticker_symbol or 'N/A' }}</p>
+                      <p><strong>Company:</strong> {{ stock_info.company_name or 'N/A' }}</p>
+                      <p><strong>Exchange:</strong> {{ stock_info.exchange or 'N/A' }}</p>
+                      <p><strong>Last Data Date:</strong> {{ stock_info.last_data_date or 'N/A' }}</p>
+                      <p><strong>50-day MA:</strong> {{ stock_info.ma_50 or 'N/A' }}</p>
+                      <p><strong>RSI:</strong> {{ stock_info.rsi or 'N/A' }}</p>
+                      <p><strong>Bollinger Upper:</strong> {{ stock_info.upper_band or 'N/A' }}</p>
+                      <p><strong>Bollinger Lower:</strong> {{ stock_info.lower_band or 'N/A' }}</p>
+                      <p><strong>MACD:</strong> {{ stock_info.macd or 'N/A' }}</p>
+                      <p><strong>Market Cap:</strong> {{ stock_info.market_cap or 'N/A' }}</p>
+                      <p><strong>P/E Ratio:</strong> {{ stock_info.pe_ratio or 'N/A' }}</p>
+                      <p><strong>EPS:</strong> {{ stock_info.eps or 'N/A' }}</p>
+                      <p><strong>Dividend Yield:</strong> {{ stock_info.dividend_yield or 'N/A' }}</p>
+                      <p><strong>Total Data Entries:</strong> {{ stock_info.row_count }}</p>
+                  </div>
+
+                  {% if stock_info.row_count < 10 %}
+                      <p class="low-data-warning">
+                          ⚠ Only {{ stock_info.row_count }} data entries found. Predictions may be less accurate due to limited data.
+                      </p>
+                  {% endif %}
+              </div>
+              <div class="divider"></div>
+              {% endif %}
+
+              <form method="post" class="form-grid">
+                  <div class="form-group">
+                      <h3 class="card-subtitle mb-4">Available Models</h3>
+                      <div class="model-selection-grid">
+                          <label class="checkbox-card">
+                              <input type="checkbox" name="models" value="linear_regression" id="linear_regression">
+                              <div class="checkbox-content">
+                                  <span class="font-semibold">Linear Regression</span>
+                                  <p class="text-sm text-gray-600">A simple approach that models the relationship between variables using a linear equation.</p>
+                              </div>
+                          </label>
+                          
+                          <label class="checkbox-card">
+                              <input type="checkbox" name="models" value="svr" id="svr">
+                              <div class="checkbox-content">
+                                  <span class="font-semibold">Support Vector Regression (SVR)</span>
+                                  <p class="text-sm text-gray-600">Uses support vectors to create a regression model that can handle non-linear relationships.</p>
+                              </div>
+                          </label>
+                          
+                          <label class="checkbox-card">
+                              <input type="checkbox" name="models" value="random_forest" id="random_forest">
+                              <div class="checkbox-content">
+                                  <span class="font-semibold">Random Forest</span>
+                                  <p class="text-sm text-gray-600">An ensemble learning method that constructs multiple decision trees and outputs the average prediction.</p>
+                              </div>
+                          </label>
+                      </div>
+                  </div>
+                  
+                  <div class="form-actions">
+                      <button type="submit" class="btn btn-primary">Train Models and Predict</button>
+                      <a href="{{ url_for('upload_file') }}" class="btn btn-secondary-outline">
+                          Back to Input Data
+                      </a>
+                  </div>
+              </form>
+          </div>
+      </div>
+  </section>
+
+  <style>
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 10px;
+        margin-top: 15px;
+        padding: 15px;
+        background-color: var(--color-background-light);
+        border-radius: 8px;
+        border: 1px solid var(--color-border);
+    }
+    .info-grid p {
+        margin: 0;
+        font-size: 0.95rem;
+    }
+    .info-grid strong {
+        color: var(--color-primary-dark);
+    }
+    .low-data-warning {
+        color: #c53030;
+        font-size: 0.9rem;
+        margin-top: 8px;
+        font-weight: bold;
+    }
+  </style>
+{% endblock %}

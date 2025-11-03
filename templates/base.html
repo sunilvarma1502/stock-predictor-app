@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Stock Market Price Predictor{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+      <div class="container header-content">
+          <a href="{{ url_for('index') }}" class="logo">StockPredictor</a>
+          <nav class="nav-menu" id="navMenu">
+              <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+              <a href="{{ url_for('analysis') }}" class="nav-link">Analysis</a>
+              <a href="{{ url_for('upload_file') }}" class="nav-link">Predict</a>
+              <a href="{{ url_for('about') }}" class="nav-link">About</a>
+          </nav>
+          <button class="hamburger" id="hamburger">
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+          </button>
+      </div>
+  </header>
+
+  <main class="main-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+              <div class="container flash-messages">
+                  {% for category, message in messages %}
+                      <div class="flash-message {{ category }}">{{ message }}</div>
+                  {% endfor %}
+              </div>
+          {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+      <div class="container footer-content">
+          <div class="footer-section">
+              <h3>StockPredictor</h3>
+              <p>Empowering your investment decisions with data-driven insights.</p>
+          </div>
+          <div class="footer-section">
+              <h3>Quick Links</h3>
+              <ul>
+                  <li><a href="{{ url_for('index') }}">Home</a></li>
+                  <li><a href="{{ url_for('analysis') }}">Analysis</a></li>
+                  <li><a href="{{ url_for('upload_file') }}">Predict</a></li>
+                  <li><a href="{{ url_for('about') }}">About</a></li>
+              </ul>
+          </div>
+          <div class="footer-section">
+              <h3>Contact & Info</h3>
+              <p>Email: info@stockpredictor.com</p>
+              <p>GitHub: <a href="https://github.com/scorpionhiccup/StockPricePrediction" target="_blank" rel="noopener noreferrer">StockPricePrediction</a></p>
+          </div>
+      </div>
+      <div class="footer-bottom">
+          <p>&copy; {{ now.year }} StockPredictor. All rights reserved.</p>
+      </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Data Analysis - Stock Market Price Predictor{% endblock %}
+{% block content %}
+  <section class="page-header">
+      <div class="container">
+          <h1>Data Analysis & Feature Engineering</h1>
+          <p>Understanding the backbone of our prediction models.</p>
+      </div>
+  </section>
+
+  <section class="section-padded">
+      <div class="container content-section">
+          <h2>The Importance of Data Preprocessing</h2>
+          <p>
+              Before any machine learning model can make accurate predictions, the raw data must be meticulously prepared. Our system employs a robust preprocessing pipeline to ensure data quality and suitability for analysis. This involves:
+          </p>
+          <ul>
+              <li><strong>Date Conversion & Sorting:</strong> Ensuring chronological order for time-series analysis.</li>
+              <li><strong>Missing Value Handling:</strong> Removing or imputing incomplete data points to maintain data integrity.</li>
+              <li><strong>Feature Engineering:</strong> Creating new, insightful features from existing data to enhance model performance.</li>
+          </ul>
+          <p>
+              These steps are crucial for transforming raw stock market data into a clean, structured format that our models can effectively learn from.
+          </p>
+      </div>
+  </section>
+
+  <section class="section-padded bg-light-gray">
+      <div class="container content-section">
+          <h2>Key Features Extracted</h2>
+          <p>
+              Beyond the basic Open, High, Low, Close, and Volume, we derive several technical indicators that are vital for capturing market dynamics:
+          </p>
+          <div class="grid-2-cols">
+              <div class="card">
+                  <h3>Daily Return</h3>
+                  <p>Percentage change in closing price, indicating daily profitability or loss.</p>
+              </div>
+              <div class="card">
+                  <h3>Price Range</h3>
+                  <p>The difference between the daily high and low, showing volatility.</p>
+              </div>
+              <div class="card">
+                  <h3>Moving Averages (MA_5, MA_20, MA_50)</h3>
+                  <p>Smoothed price data over 5, 20, and 50 days, identifying trends.</p>
+              </div>
+              <div class="card">
+                  <h3>Standard Deviation (Std_5)</h3>
+                  <p>Measures price volatility over a 5-day period.</p>
+              </div>
+              <div class="card">
+                  <h3>Relative Strength Index (RSI)</h3>
+                  <p>A momentum oscillator measuring the speed and change of price movements, indicating overbought or oversold conditions.</p>
+              </div>
+          </div>
+          <p class="mt-8">
+              These engineered features provide a richer context for the models to understand market behavior and predict future movements.
+          </p>
+      </div>
+  </section>
+
+  <section class="section-padded">
+      <div class="container content-section">
+          <h2>Data Normalization</h2>
+          <p>
+              To ensure that no single feature dominates the learning process due to its scale, we apply Min-Max scaling. This technique transforms all features to a common range (typically 0 to 1), which is particularly important for models like Support Vector Regression and Neural Networks. Normalization helps in faster convergence during training and prevents features with larger values from disproportionately influencing the model.
+          </p>
+      </div>
+  </section>
+
+  <section class="section-padded bg-light-gray">
+      <div class="container content-section">
+          <h2>Sentiment Analysis (Future Integration)</h2>
+          <p>
+              While not yet fully integrated into the core prediction pipeline, our system includes capabilities for sentiment analysis. This module can process textual data (e.g., news headlines, social media posts) to gauge market sentiment. Future enhancements will explore how positive or negative sentiment can influence stock prices, adding another layer of predictive power to our models.
+          </p>
+          <p>
+              The sentiment analysis process involves:
+          </p>
+          <ul>
+              <li><strong>Text Cleaning:</strong> Removing noise like URLs, mentions, hashtags, and special characters.</li>
+              <li><strong>Sentiment Scoring:</strong> Using VADER (Valence Aware Dictionary and sEntiment Reasoner) to assign polarity scores (positive, negative, neutral, compound).</li>
+              <li><strong>Daily Aggregation:</strong> Summarizing sentiment scores by date to correlate with stock movements.</li>
+          </ul>
+      </div>
+  </section>
+{% endblock %}

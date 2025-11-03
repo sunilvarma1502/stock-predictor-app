@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block title %}Input Data - Stock Market Price Predictor{% endblock %}
+{% block content %}
+  <section class="page-header">
+      <div class="container">
+          <h1>Input Stock Data Manually</h1>
+          <p>Enter historical stock data row by row.</p>
+      </div>
+  </section>
+
+  <section class="section-padded">
+      <div class="container form-container">
+          <div class="card">
+              <h2 class="card-title">Enter Your Stock Data</h2>
+              {% with messages = get_flashed_messages(with_categories=true) %}
+                  {% if messages %}
+                      <div class="flash-messages-container">
+                          {% for category, message in messages %}
+                              <div class="flash-message {{ category }}">{{ message }}</div>
+                          {% endfor %}
+                      </div>
+                  {% endif %}
+              {% endwith %}
+
+              <form method="post" id="data-input-form">
+                  <div class="form-group">
+                      <h3 class="card-subtitle">Basic Stock Information</h3>
+                      <div class="form-row">
+                          <div class="form-group">
+                              <label for="ticker_symbol">Ticker Symbol</label>
+                              <input type="text" name="ticker_symbol" class="input-field" placeholder="e.g., AAPL" value="{{ initial_data.ticker_symbol or 'AAPL' }}" required>
+                          </div>
+                          <div class="form-group">
+                              <label for="company_name">Company Name</label>
+                              <input type="text" name="company_name" class="input-field" placeholder="e.g., Apple Inc." value="{{ initial_data.company_name or 'Apple Inc.' }}" required>
+                          </div>
+                          <div class="form-group">
+                              <label for="exchange">Exchange</label>
+                              <input type="text" name="exchange" class="input-field" placeholder="e.g., NASDAQ" value="{{ initial_data.exchange or 'NASDAQ' }}" required>
+                          </div>
+                      </div>
+                  </div>
+
+                  <div class="form-group mt-6">
+                      <h3 class="card-subtitle">Technical Indicators (Current)</h3>
+                      <div class="form-row">
+                          <div class="form-group">
+                              <label for="ma_50">50-day MA</label>
+                              <input type="number" step="0.01" name="ma_50" class="input-field" placeholder="e.g., 175.50" value="{{ initial_data.ma_50 or '175.50' }}">
+                          </div>
+                          <div class="form-group">
+                              <label for="rsi">RSI (0-100)</label>
+                              <input type="number" step="0.01" name="rsi" class="input-field" placeholder="e.g., 58" value="{{ initial_data.rsi or '58' }}">
+                          </div>
+                          <div class="form-group">
+                              <label for="upper_band">Bollinger Upper Band</label>
+                              <input type="number" step="0.01" name="upper_band" class="input-field" placeholder="e.g., 185.10" value="{{ initial_data.upper_band or '185.10' }}">
+                          </div>
+                          <div class="form-group">
+                              <label for="lower_band">Bollinger Lower Band</label>
+                              <input type="number" step="0.01" name="lower_band" class="input-field" placeholder="e.g., 176.40" value="{{ initial_data.lower_band or '176.40' }}">
+                          </div>
+                          <div class="form-group">
+                              <label for="macd">MACD</label>
+                              <input type="number" step="0.01" name="macd" class="input-field" placeholder="e.g., +0.85" value="{{ initial_data.macd or '0.85' }}">
+                          </div>
+                      </div>
+                  </div>
+
+                  <div class="form-group mt-6">
+                      <h3 class="card-subtitle">Fundamental Data (Current)</h3>
+                      <div class="form-row">
+                          <div class="form-group">
+                              <label for="market_cap">Market Cap (in Trillions)</label>
+                              <input type="number" step="0.01" name="market_cap" class="input-field" placeholder="e.g., 2.8" value="{{ initial_data.market_cap or '2.8' }}">
+                          </div>
+                          <div class="form-group">
+                              <label for="pe_ratio">P/E Ratio</label>
+                              <input type="number" step="0.01" name="pe_ratio" class="input-field" placeholder="e.g., 32.5" value="{{ initial_data.pe_ratio or '32.5' }}">
+                          </div>
+                          <div class="form-group">
+                              <label for="eps">EPS</label>
+                              <input type="number" step="0.01" name="eps" class="input-field" placeholder="e.g., 5.20" value="{{ initial_data.eps or '5.20' }}">
+                          </div>
+                          <div class="form-group">
+                              <label for="dividend_yield">Dividend Yield (e.g., 0.006 for 0.60%)</label>
+                              <input type="number" step="0.0001" name="dividend_yield" class="input-field" placeholder="e.g., 0.006" value="{{ initial_data.dividend_yield or '0.006' }}">
+                          </div>
+                      </div>
+                  </div>
+
+                  <div class="form-group mt-6">
+                      <h3 class="card-subtitle">Historical Price Data (OHLCV)</h3>
+                      <div id="data-rows-container"></div>
+                      <button type="button" id="add-row-btn" class="btn btn-secondary-outline mt-4 mb-6">Add More Data Row</button>
+                  </div>
+                  
+                  <div class="form-actions">
+                      <button type="submit" class="btn btn-primary">Submit Data and Process</button>
+                      <a href="{{ url_for('index') }}" class="btn btn-secondary-outline">Back to Home</a>
+                  </div>
+              </form>
+
+              <div class="divider"></div>
+              <h3 class="card-subtitle">Data Input Requirements</h3>
+              <ul class="list-disc pl-6 mb-4">
+                  <li><strong>Date:</strong> YYYY-MM-DD format</li>
+                  <li><strong>Open, High, Low, Close:</strong> Numerical values (e.g., 180.50)</li>
+                  <li><strong>Volume:</strong> Integer value (e.g., 50,230,000)</li>
+              </ul>
+              <p class="text-sm text-gray-600">At least 50 rows of historical price data are recommended for meaningful training.</p>
+          </div>
+      </div>
+  </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const container = document.getElementById('data-rows-container');
+    const addRowBtn = document.getElementById('add-row-btn');
+
+    function createRow(date = '', open = '', high = '', low = '', close = '', volume = '') {
+        const row = document.createElement('div');
+        row.classList.add('data-row-group');
+        row.innerHTML = `
+            <div class="form-row">
+                <input type="date" name="date[]" class="input-field" value="${date}" required>
+                <input type="number" step="0.01" name="open[]" class="input-field" placeholder="Open" value="${open}" required>
+                <input type="number" step="0.01" name="high[]" class="input-field" placeholder="High" value="${high}" required>
+                <input type="number" step="0.01" name="low[]" class="input-field" placeholder="Low" value="${low}" required>
+                <input type="number" step="0.01" name="close[]" class="input-field" placeholder="Close" value="${close}" required>
+                <input type="number" name="volume[]" class="input-field" placeholder="Volume" value="${volume}" required>
+                <button type="button" class="btn btn-remove-row">Remove</button>
+            </div>
+        `;
+        container.appendChild(row);
+
+        row.querySelector('.btn-remove-row').addEventListener('click', function () {
+            row.remove();
+        });
+    }
+
+    addRowBtn.addEventListener('click', function () {
+        createRow();
+    });
+
+    // Pre-fill from server data
+    const initialDates = {{ initial_data.get('date[]') | tojson | safe if initial_data else '[]' }};
+    const initialOpens = {{ initial_data.get('open[]') | tojson | safe if initial_data else '[]' }};
+    const initialHighs = {{ initial_data.get('high[]') | tojson | safe if initial_data else '[]' }};
+    const initialLows = {{ initial_data.get('low[]') | tojson | safe if initial_data else '[]' }};
+    const initialCloses = {{ initial_data.get('close[]') | tojson | safe if initial_data else '[]' }};
+    const initialVolumes = {{ initial_data.get('volume[]') | tojson | safe if initial_data else '[]' }};
+
+    if (initialDates.length > 0) {
+        for (let i = 0; i < initialDates.length; i++) {
+            createRow(initialDates[i], initialOpens[i], initialHighs[i], initialLows[i], initialCloses[i], initialVolumes[i]);
+        }
+    } else {
+        createRow();
+    }
+});
+</script>
+
+{% endblock %}

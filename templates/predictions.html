@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}Prediction Results - Stock Market Price Predictor{% endblock %}
+{% block content %}
+  <section class="page-header">
+      <div class="container">
+          <h1>Prediction Results</h1>
+          <p>Stock price forecasts and model performance metrics.</p>
+      </div>
+  </section>
+
+  <section class="section-padded">
+      <div class="container">
+          {% if stock_info %}
+          <div class="card mb-8">
+              <h2 class="card-title">Stock Information</h2>
+              <div class="info-grid">
+                  <p><strong>Ticker:</strong> {{ stock_info.ticker_symbol or 'N/A' }}</p>
+                  <p><strong>Company:</strong> {{ stock_info.company_name or 'N/A' }}</p>
+                  <p><strong>Exchange:</strong> {{ stock_info.exchange or 'N/A' }}</p>
+                  <p><strong>Last Data Date:</strong> {{ stock_info.last_data_date or 'N/A' }}</p>
+                  <p><strong>50-day MA:</strong> {{ stock_info.ma_50 or 'N/A' }}</p>
+                  <p><strong>RSI:</strong> {{ stock_info.rsi or 'N/A' }}</p>
+                  <p><strong>Bollinger Upper:</strong> {{ stock_info.upper_band or 'N/A' }}</p>
+                  <p><strong>Bollinger Lower:</strong> {{ stock_info.lower_band or 'N/A' }}</p>
+                  <p><strong>MACD:</strong> {{ stock_info.macd or 'N/A' }}</p>
+                  <p><strong>Total Data Entries:</strong> {{ stock_info.row_count }}</p>
+                  <p><strong>Market Cap:</strong> {{ stock_info.market_cap or 'N/A' }}</p>
+                  <p><strong>P/E Ratio:</strong> {{ stock_info.pe_ratio or 'N/A' }}</p>
+                  <p><strong>EPS:</strong> {{ stock_info.eps or 'N/A' }}</p>
+                  <p><strong>Dividend Yield:</strong> {{ stock_info.dividend_yield or 'N/A' }}</p>
+              </div>
+          </div>
+          {% endif %}
+
+          {% if results %}
+              <div class="card mb-8">
+                  <h2 class="card-title">Model Performance Summary</h2>
+                  <div class="table-responsive">
+                      <table class="data-table">
+                          <thead>
+                              <tr>
+                                  <th>Model</th>
+                                  <th>Accuracy (R² Score)</th>
+                              </tr>
+                          </thead>
+                          <tbody>
+                              {% for model_name, model_data in results.items() %}
+                              <tr>
+                                  <td>{{ model_name.replace('_', ' ').title() }}</td>
+                                  <td>{{ "%.4f"|format(model_data.accuracy) }}</td>
+                              </tr>
+                              {% endfor %}
+                          </tbody>
+                      </table>
+                  </div>
+              </div>
+
+              <div class="grid-2-cols">
+                  {% for model_name, model_data in results.items() %}
+                  <div class="card">
+                      <h3 class="card-title">{{ model_name.replace('_', ' ').title() }} Predictions (Test Set)</h3>
+                      <img src="{{ url_for('static', filename='results/' + model_data.plot) }}" alt="{{ model_name }} predictions" class="img-responsive mb-4">
+                      <p class="text-gray-700">
+                          <span class="font-semibold">Accuracy (R² Score):</span> {{ "%.4f"|format(model_data.accuracy) }}
+                      </p>
+                      <div class="mt-4">
+                          <h4 class="font-semibold text-lg mb-2">Last 5 Test Predictions:</h4>
+                          <table class="data-table small-table">
+                              <thead>
+                                  <tr>
+                                      <th>Actual</th>
+                                      <th>Predicted</th>
+                                  </tr>
+                              </thead>
+                              <tbody>
+                                  {% for i in range(model_data.last_actual_prices|length) %}
+                                  <tr>
+                                      <td>{{ "%.2f"|format(model_data.last_actual_prices[i]) }}</td>
+                                      <td>{{ "%.2f"|format(model_data.last_predicted_prices[i]) }}</td>
+                                  </tr>
+                                  {% endfor %}
+                              </tbody>
+                          </table>
+                      </div>
+                  </div>
+                  {% endfor %}
+              </div>
+
+              {% if future_predictions_data %}
+              <div class="card mt-8">
+                  <h2 class="card-title">Future Prediction Outlook (Next {{ prediction_days }} Days)</h2>
+                  <p class="mb-4 text-gray-700">
+                      These are the projected stock prices for the next {{ prediction_days }} days, based on the trends learned by the models from your historical data.
+                      <br>
+                      <em class="text-sm text-gray-600">Note: These are simplified extrapolations for demonstration. Real-world future forecasting requires more complex iterative feature generation and external factors.</em>
+                  </p>
+                  <div class="grid-2-cols">
+                      {% for model_name, predictions_list in future_predictions_data.items() %}
+                      <div class="card">
+                          <h3 class="card-subtitle">{{ model_name.replace('_', ' ').title() }} Future Predictions</h3>
+                          <div class="table-responsive">
+                              <table class="data-table">
+                                  <thead>
+                                      <tr>
+                                          <th>Date</th>
+                                          <th>Predicted Close</th>
+                                      </tr>
+                                  </thead>
+                                  <tbody>
+                                      {% for pred in predictions_list %}
+                                      <tr>
+                                          <td>{{ pred.date }}</td>
+                                          <td>{{ "%.2f"|format(pred.predicted_close) }}</td>
+                                      </tr>
+                                      {% endfor %}
+                                  </tbody>
+                              </table>
+                          </div>
+                      </div>
+                      {% endfor %}
+                  </div>
+              </div>
+              {% endif %}
+
+          {% else %}
+              <div class="card text-center">
+                  <h2 class="card-title">No Prediction Results Available</h2>
+                  <p>Please input data and select models to generate predictions.</p>
+                  <a href="{{ url_for('upload_file') }}" class="btn btn-primary mt-4">Go to Input Data Page</a>
+              </div>
+          {% endif %}
+      </div>
+  </section>
+
+  <style>
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 10px;
+        margin-top: 15px;
+        padding: 15px;
+        background-color: var(--color-background-light);
+        border-radius: 8px;
+        border: 1px solid var(--color-border);
+    }
+    .info-grid p {
+        margin: 0;
+        font-size: 0.95rem;
+    }
+    .info-grid strong {
+        color: var(--color-primary-dark);
+    }
+    .small-table th, .small-table td {
+        padding: 8px;
+        font-size: 0.9rem;
+    }
+  </style>
+{% endblock %}

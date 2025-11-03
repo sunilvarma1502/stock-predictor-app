@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Home - Stock Market Price Predictor{% endblock %}
+{% block content %}
+  <section class="hero-section">
+      <div class="hero-content">
+          <h1>Predict Stock Prices with Advanced ML</h1>
+          <p>Leverage supervised learning models to forecast future stock returns and make informed decisions.</p>
+          <div class="hero-buttons">
+              <a href="{{ url_for('upload_file') }}" class="btn btn-primary">Start Prediction</a>
+              <a href="{{ url_for('about') }}" class="btn btn-secondary">Learn More</a>
+          </div>
+      </div>
+  </section>
+
+  <section class="section-padded bg-light-gray">
+      <div class="container text-center">
+          <h2>About the Project</h2>
+          <p class="section-description">
+              This application explores various forecasting techniques to predict future stock returns based on historical data and numerical indicators. We apply supervised learning methods for stock price forecasting by interpreting market data.
+          </p>
+          <div class="grid-2-cols">
+              <div class="card">
+                  <h3>Comprehensive Data Preprocessing</h3>
+                  <p>Robust cleaning, feature engineering, and normalization to prepare your data for accurate predictions.</p>
+              </div>
+              <div class="card">
+                  <h3>Diverse Machine Learning Models</h3>
+                  <p>Utilize Linear Regression, SVR, Random Forest, and LSTM Neural Networks for varied analytical perspectives.</p>
+              </div>
+          </div>
+          <a href="{{ url_for('about') }}" class="btn btn-tertiary mt-8">Read More About Our Approach</a>
+      </div>
+  </section>
+
+  <section class="section-padded">
+      <div class="container text-center">
+          <h2>How It Works</h2>
+          <div class="grid-3-cols">
+              <div class="step-card">
+                  <div class="step-icon">1</div>
+                  <h3>Upload Data</h3>
+                  <p>Provide your historical stock data in CSV format.</p>
+              </div>
+              <div class="step-card">
+                  <div class="step-icon">2</div>
+                  <h3>Select Models</h3>
+                  <p>Choose from our suite of machine learning models.</p>
+              </div>
+              <div class="step-card">
+                  <div class="step-icon">3</div>
+                  <h3>Get Predictions</h3>
+                  <p>View detailed predictions and model performance.</p>
+              </div>
+          </div>
+          <a href="{{ url_for('upload_file') }}" class="btn btn-primary mt-8">Get Started Now</a>
+      </div>
+  </section>
+{% endblock %}

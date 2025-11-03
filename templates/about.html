@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}About Us - Stock Market Price Predictor{% endblock %}
+{% block content %}
+  <section class="page-header">
+      <div class="container">
+          <h1>About StockPredictor</h1>
+          <p>Our mission is to provide insightful stock market forecasts using cutting-edge machine learning.</p>
+      </div>
+  </section>
+
+  <section class="section-padded">
+      <div class="container content-section">
+          <h2>Our Vision</h2>
+          <p>
+              In the volatile world of stock markets, informed decisions are paramount. StockPredictor aims to empower individual investors and financial analysts with accessible, data-driven insights into future stock price movements. We believe that by leveraging the power of machine learning, we can uncover patterns and make predictions that enhance strategic planning.
+          </p>
+          <p>
+              Our platform is designed to be user-friendly, allowing anyone to upload their data, select advanced models, and visualize predictions without needing deep technical expertise in machine learning.
+          </p>
+      </div>
+  </section>
+
+  <section class="section-padded bg-light-gray">
+      <div class="container content-section">
+          <h2>Our Methodology</h2>
+          <p>
+              Our prediction pipeline is built on a robust methodology that encompasses several critical stages:
+          </p>
+          <div class="grid-2-cols">
+              <div class="card">
+                  <h3>1. Data Acquisition & Cleaning</h3>
+                  <p>We start with raw historical stock data, ensuring it's clean, complete, and correctly formatted. This involves handling missing values and standardizing date formats.</p>
+              </div>
+              <div class="card">
+                  <h3>2. Feature Engineering</h3>
+                  <p>Beyond basic price and volume, we extract a rich set of technical indicators (e.g., Moving Averages, RSI, Daily Returns) that provide deeper insights into market trends and momentum.</p>
+              </div>
+              <div class="card">
+                  <h3>3. Data Normalization</h3>
+                  <p>All features are scaled to a uniform range to prevent bias towards features with larger numerical values, ensuring fair contribution from all inputs to the models.</p>
+              </div>
+              <div class="card">
+                  <h3>4. Model Training & Evaluation</h3>
+                  <p>We train and evaluate multiple supervised learning models, comparing their performance using metrics like R² score to identify the most accurate predictors for your data.</p>
+              </div>
+              <div class="card">
+                  <h3>5. Prediction & Visualization</h3>
+                  <p>Once trained, models generate future price predictions, which are then visualized alongside actual historical data for easy interpretation.</p>
+              </div>
+              <div class="card">
+                  <h3>(Future) Sentiment Integration</h3>
+                  <p>We are actively working on integrating sentiment analysis from news and social media to add a qualitative layer to our quantitative predictions.</p>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <section class="section-padded">
+      <div class="container content-section">
+          <h2>The Models We Use</h2>
+          <p>
+              We employ a variety of supervised machine learning models, each with its strengths, to provide a comprehensive prediction capability:
+          </p>
+          <div class="grid-2-cols">
+              <div class="card">
+                  <h3>Linear Regression</h3>
+                  <p>A fundamental statistical model that establishes a linear relationship between input features and the target stock price. Simple yet effective for identifying basic trends.</p>
+              </div>
+              <div class="card">
+                  <h3>Support Vector Regression (SVR)</h3>
+                  <p>A powerful model that finds a hyperplane in a high-dimensional space to best fit the data, capable of handling non-linear relationships and robust to outliers.</p>
+              </div>
+              <div class="card">
+                  <h3>Random Forest Regressor</h3>
+                  <p>An ensemble learning method that builds multiple decision trees and merges their predictions to improve accuracy and control overfitting. Excellent for complex datasets.</p>
+              </div>
+              <div class="card">
+                  <h3>LSTM Neural Network</h3>
+                  <p>Long Short-Term Memory networks are a type of recurrent neural network (RNN) particularly well-suited for time-series data. They can learn long-term dependencies, making them ideal for sequential stock market data.</p>
+              </div>
+          </div>
+      </div>
+  </section>
+{% endblock %}
